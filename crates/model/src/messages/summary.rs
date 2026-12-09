@@ -302,6 +302,20 @@ pub struct Summary {
     /// mail cached before.
     #[serde(default, skip_serializing_if = "Meeting::is_none")]
     pub meeting: Meeting,
+    /// When the meeting [`Summary::meeting`] carries is, for the list to say it as Outlook does;
+    /// `None` for other mail, and until its calendar's source comes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meeting_time: Option<MeetingTime>,
+}
+
+/// When a meeting's mail is: its event's start and end (Unix seconds, UTC), and whether it takes
+/// the whole day.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MeetingTime {
+    pub start: i64,
+    pub end: i64,
+    #[serde(default)]
+    pub all_day: bool,
 }
 
 /// What a meeting's mail is ([`Summary::meeting`]), by the method of the calendar it carries.

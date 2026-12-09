@@ -102,3 +102,31 @@ fn a_meetings_mail_says_what_it_is() {
     let head = "From: Ana <ana@studio.test>\r\nSubject: Review\r\nContent-Type: text/calendar; method=REQUEST\r\n\r\n";
     assert_eq!(summary_from_header(head.as_bytes(), key(), Flags::default(), 0, 0).meeting, Meeting::Request);
 }
+
+/// A meeting's mail says when its event is, as the calendar does, for the list to show it.
+#[test]
+fn a_meetings_mail_says_when_it_is() {
+    let mail = |calendar: &str| {
+        format!(
+            "From: Ana <ana@studio.test>\r\nSubject: Review\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"b\"\r\n\r\n\
+             --b\r\nContent-Type: text/plain\r\n\r\nPlease come.\r\n--b\r\n{calendar}\r\n--b--\r\n"
+        )
+    };
+    let event =
+        |dates: &str| format!("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:r1\r\n{dates}END:VEVENT\r\nEND:VCALENDAR");
+    let when = |raw: String| summary_from_full(raw.as_bytes(), key(), Flags::default(), 0, 0).meeting_time;
+    let timed = when(mail(&format!(
+        "Content-Type: text/calendar; charset=utf-8; method=REQUEST\r\n\r\n{}",
+        event("DTSTART:20261210T100000Z\r\nDTEND:20261210T113000Z\r\n")
+    )))
+    .expect("its event");
+    assert_eq!((timed.start % 86_400, (timed.end - timed.start) / 60, timed.all_day), (10 * 3600, 90, false));
+    let whole = when(mail(&format!(
+        "Content-Type: text/calendar; charset=utf-8; method=REQUEST\r\n\r\n{}",
+        event("DTSTART;VALUE=DATE:20261210\r\nDTEND;VALUE=DATE:20261211\r\n")
+    )))
+    .expect("its day");
+    assert!(whole.all_day);
+    assert_eq!((whole.end - whole.start) / 86_400, 1);
+    assert!(when(mail("Content-Type: text/plain\r\n\r\nHello.")).is_none());
+}

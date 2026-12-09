@@ -31,7 +31,7 @@ Projects | Yesterday
 Short film | Ana Lima | Tue 10:00
 AL
 Sound mix, version 3
-Search Folders | Riley, Version 3 of the mix is up on the shared drive. I lowered the music under the dialogue in the café scene and added the rain ambience you asked for. Can you come and hear it in the lab tomorrow? …
+Search Folders | Thu Oct 15 11:00 – 12:00 · 1 h
 New Search Folder…
 Last week
 Community Gallery | <…@gallery.example> | Sun 12:00
@@ -141,7 +141,7 @@ Junk Email | 1 | Sam Okafor | Works for me. I'll book the small screening room f
 Ana Lima | Tue 10:00
 AL
 Deleted Items | Sound mix, version 3
-Riley, Version 3 of the mix is up on the shared drive. I lowered the music under the dialogue in the café scene and added the rain ambience you asked for. Can you come and hear it in the lab tomorrow? …
+Thu Oct 15 11:00 – 12:00 · 1 h
 Projects
 Short film | Last week
 Hi Riley, /  / The animatic is in good shape. Could you bring the revised frames for scenes 4 to 7 on Thursday? I attached the colour key we agreed on so we stay consistent. /  / Thanks, / Zoe
@@ -199,7 +199,7 @@ Short film
 AL | Café on the corner
 1 h
 Sound mix, version 3
-Search Folders | Riley, Version 3 of the mix is up on the shared drive. I lowered the music under the dialogue in the café scene and added the rain ambience you asked for. Can you come and hear it in the lab tomorrow? … | Tomorrow
+Search Folders | Thu Oct 15 11:00 – 12:00 · 1 h | Tomorrow
 New Search Folder… | 09:00 | Render farm maintenance
 Last week
 4 h | Machine room
@@ -256,7 +256,7 @@ Ana Lima | riley | Tue 10:00
 zoe@studio.example (sample) | AL
 Sound mix, version 3
 Loading folders…
-Riley, Version 3 of the mix is up on the shared drive. I lowered the music under the dialogue in the café scene and added the rain ambience you asked for. Can you come and hear it in the lab tomorrow? …
+Thu Oct 15 11:00 – 12:00 · 1 h
 Search Folders
 Last week
 New Search Folder…
@@ -308,7 +308,7 @@ Projects | Yesterday
 Short film | Ana Lima | Tue 10:00
 AL
 Sound mix, version 3
-Search Folders | Riley, Version 3 of the mix is up on the shared drive. I lowered the music under the dialogue in the café scene and added the rain ambience you asked for. Can you come and hear it in the lab tomorrow? …
+Search Folders | Thu Oct 15 11:00 – 12:00 · 1 h
 New Search Folder…
 Last week
 Community Gallery | <…@gallery.example> | Sun 12:00
@@ -630,7 +630,7 @@ Projects | Yesterday | Select a message to read it
 Short film | Ana Lima | Tue 10:00
 AL
 Sound mix, version 3
-Search Folders | Riley, Version 3 of the mix is up on the shared drive. I lowered the music under the dialogue in the café scene and added the rain ambience you asked for. Can you come and hear it in the lab tomorrow? …
+Search Folders | Thu Oct 15 11:00 – 12:00 · 1 h
 New Search Folder…
 Last week
 Community Gallery | <…@gallery.example> | Sun 12:00
@@ -676,7 +676,7 @@ Projects | Yesterday | Select a message to read it
 Short film | Ana Lima | Tue 10:00
 AL
 Sound mix, version 3
-Search Folders | Riley, Version 3 of the mix is up on the shared drive. I lowered the music under the dialogue in the café scene and added the rain ambience you asked for. Can you come and hear it in the lab tomorrow? …
+Search Folders | Thu Oct 15 11:00 – 12:00 · 1 h
 New Search Folder…
 Last week
 Community Gallery | <…@gallery.example> | Sun 12:00

@@ -126,6 +126,8 @@ The values live in `crates/ui-egui/src/look/sizes.rs`; the helpers named here ar
 
 - A list row has two text sizes (body and caption); unread is the bar at its start and Semibold,
   nothing more.
+- A meeting's mail (an invitation, a cancellation, a guest's answer) shows its event's day and
+  hours, and how long it lasts, where the message's preview would be, in the preview's caption size.
 - A table's header (People's List view, the single-line message list) names its columns in
   Semibold caption, dim; the column it's sorted by says which way with ↑ or ↓. A click on a name
   sorts by it, again the other way; a right-click chooses the columns. Where columns are resized

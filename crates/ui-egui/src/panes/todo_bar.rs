@@ -258,7 +258,7 @@ fn starts_soon(it: &AgendaItem, now: i64) -> Option<String> {
 }
 
 /// An event's length as the day list shows it: `30 min`, `1 h`, `1 h 30 min` (to the minute).
-fn length_text(secs: i64) -> String {
+pub(crate) fn length_text(secs: i64) -> String {
     let minutes = (secs.max(0) + 30) / 60;
     match (minutes / 60, minutes % 60) {
         (0, m) => tf!("{n} min", n = m),

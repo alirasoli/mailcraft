@@ -167,6 +167,7 @@ impl MessageRow<'_> {
                 spoken.push(tl!(word).to_string());
             }
         }
+        spoken.extend(self.meeting_when());
         // Its categories by name, as its dots or labels show them.
         spoken.extend(s.categories_of(m).iter().map(|c| crate::i18n::category(&c.name).to_string()));
         egui::WidgetInfo::selected(egui::Role::ListItem, true, self.selected, spoken.join(", "))
@@ -439,6 +440,20 @@ impl MessageRow<'_> {
         icons_w
     }
 
+    /// When the meeting the message carries is: its day and hours, and how long, as its own
+    /// invitation card says.
+    fn meeting_when(&self) -> Option<String> {
+        let time = self.m.meeting_time.filter(|_| !self.m.meeting.is_none())?;
+        if time.all_day {
+            let day = self.s.clock.local_day(self.s.clock.utc(time.start));
+            Some(format!("{} · {}", crate::i18n::date(&dates::day_short(day, &self.s.clock)), tl!("All day")))
+        } else {
+            let when = crate::i18n::date(&dates::when_text(time.start, &self.s.clock));
+            let end = crate::calendar::hm(time.end, self.s);
+            Some(format!("{when} – {end} · {}", crate::panes::todo_bar::length_text(time.end - time.start)))
+        }
+    }
+
     /// The flag's mark: flagged, or its follow-up done.
     fn flag_mark(&self) -> Option<(Icon, Color32)> {
         let f = &self.m.flags;
@@ -486,11 +501,17 @@ impl MessageRow<'_> {
         let marks = crate::reading::subject_marks(self.s, &subject);
         let subj_g = marked_line(ui, &subject, &marks, subj_font, subj_color, subj_right - subject_x);
         p.galley(egui::pos2(self.place(subj_rtl, subject_x, subj_right, subj_g.size().x), line2), subj_g, subj_color);
-        if self.s.prefs.show_preview && !self.s.prefs.compact && !self.single && !m.preview.is_empty() {
-            let pv_rtl = crate::bidi::reads_rtl(&m.preview);
-            let marks = crate::reading::text_marks(self.s, &m.preview);
-            let pv = marked_line(ui, &m.preview, &marks, theme::regular(crate::sizes::CAPTION), t.dim, right - x);
-            p.galley(egui::pos2(self.place(pv_rtl, x, right, pv.size().x), line2 + LINE_PITCH), pv, t.dim);
+        if self.s.prefs.show_preview && !self.s.prefs.compact && !self.single {
+            if let Some(when) = self.meeting_when() {
+                let when_rtl = crate::bidi::reads_rtl(&when);
+                let when_g = widgets::one_line(ui, &when, theme::regular(crate::sizes::CAPTION), t.dim, right - x);
+                p.galley(egui::pos2(self.place(when_rtl, x, right, when_g.size().x), line2 + LINE_PITCH), when_g, t.dim);
+            } else if !m.preview.is_empty() {
+                let pv_rtl = crate::bidi::reads_rtl(&m.preview);
+                let marks = crate::reading::text_marks(self.s, &m.preview);
+                let pv = marked_line(ui, &m.preview, &marks, theme::regular(crate::sizes::CAPTION), t.dim, right - x);
+                p.galley(egui::pos2(self.place(pv_rtl, x, right, pv.size().x), line2 + LINE_PITCH), pv, t.dim);
+            }
         }
     }
 

@@ -171,6 +171,7 @@ fn summary_from_message(m: &Message<'_>, key: MessageKey, flags: Flags, size: u3
         // Files written into it (uuencode) aren't its words.
         None => m.body_text(0).map(|t| uuencode::without(&t).into_owned()).unwrap_or_default(),
     };
+    let (meeting, meeting_time) = attachments::meeting_of(m);
     let mut s = Summary {
         key,
         message_id: m.message_id().map(norm_id).unwrap_or_default(),
@@ -198,7 +199,8 @@ fn summary_from_message(m: &Message<'_>, key: MessageKey, flags: Flags, size: u3
             )
         }),
         importance: importance(m),
-        meeting: attachments::meeting_of(m),
+        meeting,
+        meeting_time,
         reaction: match reaction_of(m) {
             r if r.is_empty() && m.root_part().content_disposition().is_some_and(|d| d.ctype().eq_ignore_ascii_case("reaction")) => {
                 mailcraft_model::summary::REACTION_TO_READ.to_string()

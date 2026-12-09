@@ -44,3 +44,21 @@ fn a_meetings_mail_is_marked_in_the_list() {
         }
     }
 }
+
+/// A meeting's mail says when its event is in the row, to a screen reader as the line under the
+/// subject shows it: its day and hours, and how long.
+#[test]
+fn a_meetings_mail_says_when_its_event_is() {
+    let (mut a, _) = app("row-meeting-when");
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let raw = "From: Ana <ana@studio.example>\r\nSubject: Review\r\nMIME-Version: 1.0\r\nContent-Type: text/calendar; charset=utf-8; method=REQUEST\r\n\r\n\
+               BEGIN:VCALENDAR\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:when\r\nDTSTART:20261210T100000Z\r\nDTEND:20261210T113000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    let key = with_raw(&mut a, 9810, raw.as_bytes());
+    frame(&ctx, &mut a, vec![]);
+    let said = said(&ctx, &mut a, "Review");
+    let time = a.session.summary(&key).and_then(|s| s.meeting_time).expect("its event");
+    let start = crate::i18n::date(&mailcraft_engine::model::dates::when_text(time.start, &a.session.clock));
+    assert!(said.contains(&start), "{said}");
+    assert!(said.contains(&crate::panes::todo_bar::length_text(time.end - time.start)), "{said}");
+}

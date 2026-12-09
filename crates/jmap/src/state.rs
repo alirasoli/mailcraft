@@ -176,6 +176,9 @@ pub fn fill_from_source(m: &mut Summary, raw: &[u8]) {
     if !full.meeting.is_none() {
         m.meeting = full.meeting;
     }
+    if full.meeting_time.is_some() {
+        m.meeting_time = full.meeting_time;
+    }
     if m.size == 0 {
         m.size = u32::try_from(raw.len()).unwrap_or(u32::MAX);
     }
